@@ -1,0 +1,35 @@
+Section,Characteristic,Value
+Sample,Leagues,"Premier League, La Liga, Serie A"
+Sample,Seasons,2021/2022 to 2025/2026 (5)
+Sample,"Player-seasons, n","5,089"
+Sample,"Unique players, n","2,189"
+Sample,"Seasons per player, mean ± SD",2.32 ± 1.35
+Sample,"Clubs, n",80
+Sample,"Club-seasons, n",300
+Age and playing time,"Age at season start (y), mean ± SD",26.3 ± 4.0
+Age and playing time,"Age at season start (y), range",16–44
+Age and playing time,"Minutes played, mean ± SD","1,986 ± 692"
+Age and playing time,"Minutes played, median [IQR]","1,925 [1,394–2,546]"
+Age and playing time,"Appearances, mean ± SD",28.3 ± 6.6
+Age and playing time,"Games started, mean ± SD",22.0 ± 8.2
+"Position, n (%)",Goalkeeper,377 (7.4%)
+"Position, n (%)",Defender,"1,910 (37.5%)"
+"Position, n (%)",Midfielder,"1,596 (31.4%)"
+"Position, n (%)",Forward,"1,206 (23.7%)"
+"League, n (%)",Premier League,"1,664 (32.7%)"
+"League, n (%)",La Liga,"1,728 (34.0%)"
+"League, n (%)",Serie A,"1,697 (33.3%)"
+"Season, n (%)",2021/2022,"1,018 (20.0%)"
+"Season, n (%)",2022/2023,"1,027 (20.2%)"
+"Season, n (%)",2023/2024,"1,019 (20.0%)"
+"Season, n (%)",2024/2025,"1,002 (19.7%)"
+"Season, n (%)",2025/2026,"1,023 (20.1%)"
+"Player-seasons by club status, n (%)",UCL club,"1,176 (23.1%)"
+"Player-seasons by club status, n (%)",Other club,"3,141 (61.7%)"
+"Player-seasons by club status, n (%)",Relegated club,772 (15.2%)
+"Club-seasons by club status, n (%)",UCL club,66 (22.0%)
+"Club-seasons by club status, n (%)",Other club,189 (63.0%)
+"Club-seasons by club status, n (%)",Relegated club,45 (15.0%)
+Nationality,"Nationalities, n",92
+Nationality,"Domestic player-seasons (nationality = league country), n (%)","2,075 (40.8%)"
+Nationality,"Most common nationalities among unique players, n (%)",Spain 479 (21.9%); Italy 234 (10.7%); England 222 (10.1%); France 152 (6.9%); Brazil 108 (4.9%)

@@ -1,0 +1,21 @@
+[project]
+name = "football-club-level-classification"
+version = "0.1.0"
+description = "Position-specific classifiers of whether a footballer's club plays in the UEFA Champions League, explained with SHAP."
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "colorama>=0.4.6",
+    "fastparquet>=2026.5.0",
+    "ipykernel>=7.3.0",
+    "ipywidgets>=8.1.9",
+    "jinja2>=3.1.6",
+    "lazypredict>=0.3.0",
+    "pandas>=3.0.3",
+    "pyarrow>=25.0.1",
+    "pyyaml>=6.0.3",
+    "scikit-learn>=1.9.0",
+    "seaborn>=0.13.2",
+    "shap>=0.52.0",
+    "xgboost>=3.4.0",
+]

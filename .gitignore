@@ -1,0 +1,22 @@
+# Data (FootyStats exports, labels, feature lists, helper files) are not distributed
+data/
+
+# Run folders created by Prepare_data.ipynb
+outputs/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+wheels/
+.venv/
+.env
+
+# Jupyter
+.ipynb_checkpoints/
+
+# OS
+.DS_Store
+Thumbs.db

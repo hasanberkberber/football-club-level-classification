@@ -1,0 +1,63 @@
+# Column configuration shared across studies.
+#
+# excluded_columns: identifier / leakage / redundant columns dropped from the
+# feature matrix before modeling (alongside the target `y`).
+
+excluded_columns:
+  - full_name
+  - birthday
+  - birthday_GMT
+  - league
+  - nationality
+  - season
+  - position
+  - Current Club
+  - "›full_name"
+  - additional_info
+  - xg_faced_per_90_overall
+  - annual_salary_usd
+  - annual_salary_eur
+  - annual_salary_gbp
+  - xg_faced_total_overall
+  - xg_faced_per90_percentile_overall
+  - xg_faced_per_game_overall
+  - shirt_number
+  - rank_in_club_top_scorer
+  - rank_in_league_top_attackers
+  - rank_in_league_top_defenders
+  - rank_in_league_top_midfielders
+  - clean_sheets_percentage_percentile_overall
+  - pass_completion_rate_overall
+  - average_rating_overall
+  - ratings_total_overall
+  # All zero across all four positions (not populated in the source data)
+  - aerial_duels_per_90_overall
+  - aerial_duels_won_percentage_overall
+  - chances_created_per_90_overall
+  - distance_travelled_per_90_overall
+  - long_passes_per_90_overall
+  - man_of_the_match_total_overall
+  - market_value
+  - pen_save_percentage_overall
+  - possession_regained_per_90_overall
+  - pressures_per_90_overall
+  - progressive_passes_total_overall
+  - short_passes_per_90_overall
+  - shots_per_goal_conceded_overall
+  - tackles_successful_per_90_overall
+  - through_passes_per_90_overall
+  #  Exclude - team specific
+  - clean_sheets_overall
+  - conceded_per_90_overall
+  - min_per_conceded_overall
+  - shots_faced_per_90_overall
+
+
+selected_columns_path: "./data/features/selected_features_2026-09-02.csv"
+
+# valid_positions: the four position classes kept for modeling.
+valid_positions:
+  - Defender
+  - Midfielder
+  - Forward
+  - Goalkeeper

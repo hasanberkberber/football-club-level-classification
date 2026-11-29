@@ -1,0 +1,41 @@
+position,rank,feature,display_label,mean_abs_shap,spearman_value_vs_shap
+Goalkeeper,1,saves_per_90_overall,Saves per 90,0.3077992410740492,-0.905805547720451
+Goalkeeper,2,save_percentage_overall,Save rate (%),0.0736719927473019,0.9117408906882591
+Goalkeeper,3,passes_completed_per_90_overall,Completed passes per 90,0.022608969878163805,0.8344129554655871
+Goalkeeper,4,clearances_per_90_overall,Clearances per 90,0.021852184674001202,-0.7697681837308308
+Goalkeeper,5,passes_per_90_overall,Passes per 90,0.01339722218588979,-0.6463204810924018
+Goalkeeper,6,duels_won_percentage_overall,Duels won (%),0.007929574594536958,0.8904846668845908
+Goalkeeper,7,min_per_match,Minutes per match,0.006190872078906012,-0.7327146166019559
+Goalkeeper,8,punches_per_90_overall,Punches per 90,0.0037915135177764704,-0.26680179894363876
+Goalkeeper,9,tackles_per_90_overall,Tackles per 90,0.002972081562190313,0.7043820587840913
+Goalkeeper,10,dribbled_past_per_90_overall,Times dribbled past per 90,0.0026577447226024094,-0.6382261961497995
+Defender,1,passes_completed_per_90_overall,Completed passes per 90,0.26784817271405664,0.8953967446321214
+Defender,2,xa_per_90_overall,xA per 90,0.08482880856039375,0.7959673322739027
+Defender,3,clearances_per_90_overall,Clearances per 90,0.029967821161582774,-0.9321156744642211
+Defender,4,blocks_per_90_overall,Blocks per 90,0.02972944784812647,-0.7291100860994895
+Defender,5,passes_per_90_overall,Passes per 90,0.02244110430589172,0.9093243626889135
+Defender,6,key_passes_per_90_overall,Key passes per 90,0.017518968818303463,0.7493470128963425
+Defender,7,shots_per_90_overall,Shots per 90,0.007533765331333877,0.888546141808132
+Defender,8,min_per_match,Minutes per match,0.007134885341046438,-0.8317641853528651
+Defender,9,goals_involved_per_90_overall,Goals + assists per 90,0.005875356132250298,0.6877926989874978
+Defender,10,duels_won_per_90_overall,Duels won per 90,0.005325396387767405,0.8354946209220325
+Midfielder,1,passes_per_90_overall,Passes per 90,0.07216353006541636,0.9241387361479757
+Midfielder,2,passes_completed_per_90_overall,Completed passes per 90,0.07149221446316155,0.9649180525104507
+Midfielder,3,xa_per_90_overall,xA per 90,0.051269904324188036,0.9289871362592907
+Midfielder,4,goals_involved_per_90_overall,Goals + assists per 90,0.0316081005608591,0.947403662791089
+Midfielder,5,assists_per_90_overall,Assists per 90,0.021421675142284553,0.93801316542059
+Midfielder,6,npxg_per_90_overall,Non-penalty xG per 90,0.013095444496480898,0.9315897956246356
+Midfielder,7,goals_per_90_overall,Goals per 90,0.012966461865406814,0.9515552898556592
+Midfielder,8,clearances_per_90_overall,Clearances per 90,0.012747150326380081,-0.872453710014909
+Midfielder,9,min_per_assist_overall,Minutes per assist,0.011213025424039538,0.5254824351809109
+Midfielder,10,accurate_crosses_per_90_overall,Accurate crosses per 90,0.011167581921835198,-0.9143058736076999
+Forward,1,goals_involved_per_90_overall,Goals + assists per 90,0.05455915202202226,0.8214037173361459
+Forward,2,passes_completed_per_90_overall,Completed passes per 90,0.04209203454238576,0.7690028806589155
+Forward,3,npxg_per_90_overall,Non-penalty xG per 90,0.036577236216254555,0.8613377239336198
+Forward,4,passes_per_90_overall,Passes per 90,0.033555450571687365,0.6621195531485918
+Forward,5,shots_per_90_overall,Shots per 90,0.029185308492936525,0.9308926602580345
+Forward,6,xg_per_90_overall,xG per 90,0.022297819848528206,0.8803028056952328
+Forward,7,shots_off_target_per_90_overall,Shots off target per 90,0.02120333340386995,0.90850722114372
+Forward,8,clearances_per_90_overall,Clearances per 90,0.02070811117714273,-0.8818268459823343
+Forward,9,xa_per_90_overall,xA per 90,0.020639066004090458,0.8593642804019781
+Forward,10,assists_per_90_overall,Assists per 90,0.019183902699311313,0.9030585362816452

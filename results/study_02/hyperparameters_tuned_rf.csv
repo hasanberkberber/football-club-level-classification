@@ -1,0 +1,8 @@
+Hyperparameter,Goalkeeper,Defender,Midfielder,Forward
+No. of Estimators,245,674,282,452
+Max Depth,5,5,15,50
+Min Samples Split,8,6,10,2
+Min Samples Leaf,9,1,5,1
+Class Weight,balanced,balanced_subsample,balanced,balanced
+Max Features,,,sqrt,sqrt
+Criterion,gini,gini,gini,gini
