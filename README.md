@@ -5,7 +5,7 @@ Position-specific machine-learning classifiers that predict whether a footballer
 - **Study 1:** players at UCL clubs vs. players at all other clubs (non-UCL).
 - **Study 2:** players at UCL clubs vs. players at relegated clubs.
 
-The sample covers the Premier League, La Liga and Serie A from 2021/22 to 2025/26 (players with at least 900 minutes in a season; 5,089 player-seasons, 300 club-seasons, 68 features). The train/test split is made by club-season (225 train / 75 test), so all players of one club in one season are on the same side. Six models are compared with grouped cross-validation. The random forest is tuned with randomized search and evaluated on the test set, and SHAP is used to show which features drive its predictions.
+The sample covers the Premier League, La Liga and Serie A from 2021/22 to 2025/26 (players with at least 900 minutes in a season; 5,089 player-seasons, 300 club-seasons, 68 features). The train/test split is made by club-season (225 train / 75 test), so all players of one club in one season are on the same side. Six models are compared and tuned with grouped cross-validation and randomized search. The tuned random forest is evaluated on the test set, and SHAP is used to show which features drive its predictions.
 
 ## Data
 
