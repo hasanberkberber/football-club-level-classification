@@ -124,7 +124,7 @@ def get_target_variable_assignment(
     """
     Returns the target variable for a given season and current club.
 
-    1    = Elite
+    1    = UCL club
     -1   = Relegated
     0    = Everything else
     """

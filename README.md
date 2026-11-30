@@ -9,13 +9,13 @@ The sample covers the Premier League, La Liga and Serie A from 2021/22 to 2025/2
 
 ## Data
 
-The data come from [FootyStats](https://footystats.org/) and are **not distributed** with this repository (`data/` is git-ignored). To run the code, place these files under `data/`:
+The player data come from [FootyStats](https://footystats.org/) and are **not distributed** with this repository (`data/` is git-ignored). The two club label lists are included in `labels/` (`labels/ucl_clubs.csv`, `labels/relegated_clubs.csv`); copy them to `data/labels/` before running. UCL clubs are taken from UEFA, relegated clubs from the official league tables (Premier League, Lega Serie A) and from ESPN for LaLiga. The FootyStats exports, the feature list and the helper files are not distributed. To run the code, place these files under `data/`:
 
 | Path | Role |
 |---|---|
 | `data/*.csv` | FootyStats season player exports, one file per league-season (15 files, e.g. `england-premier-league-players-2021-to-2022-stats.csv`, `spain-la-liga-players-...`, `italy-serie-a-players-...`). All CSVs directly in `data/` are loaded and concatenated in file-name order. |
-| `data/labels/ucl_clubs.csv` | UCL clubs per season (columns `season`, `club`). Gives the positive class. |
-| `data/labels/relegated_clubs.csv` | Relegated clubs per season (columns `season`, `club`, `league`). Gives the Study 2 comparison group. |
+| `data/labels/ucl_clubs.csv` | UCL clubs per season (columns `season`, `club`). Gives the positive class. Copy from `labels/`. |
+| `data/labels/relegated_clubs.csv` | Relegated clubs per season (columns `season`, `club`, `league`). Gives the Study 2 comparison group. Copy from `labels/`. |
 | `data/features/selected_features_2026-09-02.csv` | Candidate feature list; its `recommended_keep` column is the set of columns kept before modelling. The path is set in `config/config.yaml` (`selected_columns_path`). |
 | `data/helpers/coachplayers.csv` | Playing position (`full_name`, `position`, `season`) for players listed with position "Coach" in the exports. |
 | `data/helpers/columns_description.csv` | Display labels (`column`, `description`) for features in the SHAP plots. |

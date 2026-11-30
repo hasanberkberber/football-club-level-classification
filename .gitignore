@@ -1,4 +1,4 @@
-# Data (FootyStats exports, labels, feature lists, helper files) are not distributed
+# Data (FootyStats exports, feature lists, helper files) are not distributed; the club label lists ship in labels/
 data/
 
 # Run folders created by Prepare_data.ipynb
