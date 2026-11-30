@@ -46,6 +46,8 @@ Run everything from the repository root, in this order:
 
    `shap_tuned_figures` re-tunes the random forests and checks that the hyperparameters and top-10 features match the Study notebooks' output before writing anything.
 
+   Both figure scripts render at 100 dpi by default. Add `--dpi 600` for the print-resolution figures used in the paper; these are written next to the 100-dpi files with a `_600dpi` suffix.
+
 All random seeds are fixed (`random_state=42`). The whole pipeline takes about 15 minutes on a laptop, most of it in tuning.
 
 ## Results
@@ -63,7 +65,7 @@ All random seeds are fixed (`random_state=42`). The whole pipeline takes about 1
 | `results/figures/top10_features_tuned_study_0N.csv` | Top 10 SHAP features per position, with mean \|SHAP\| and the Spearman correlation between feature value and SHAP value (> 0: higher values favour UCL) |
 | `results/data_characteristics/table_data_characteristics.csv` | Descriptive statistics of the sample |
 
-A run of the pipeline writes the same files, at the same relative paths, into its run folder.
+A run of the pipeline writes the same files, at the same relative paths, into its run folder. The figure PNGs here are the 600-dpi renders (`--dpi 600`, written by a run as `*_600dpi.png`).
 
 ## Code
 

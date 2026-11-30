@@ -5,7 +5,7 @@ one 2x2 figure per study, plus the top-10 tables.
 Run from the repo root after Study_01.ipynb and Study_02.ipynb (defaults to the
 most recent run folder in outputs/):
 
-    uv run python -m scripts.shap_tuned_figures [RUN_DIR]
+    uv run python -m scripts.shap_tuned_figures [RUN_DIR] [--dpi 600]
 
 Steps, per study (1: UCL vs. Non-UCL, 2: UCL vs. Relegated):
 
@@ -33,6 +33,13 @@ top10_features_tuned_study_01.csv, top10_features_tuned_study_02.csv
 (and the single-column renders *_1col.png). The top-10 tables include the mean
 |SHAP| and spearman_value_vs_shap, the Spearman correlation between a feature's
 value and its SHAP value (> 0: higher values favour UCL).
+
+`--dpi N` (default 100) renders at N dpi instead, for print resolution. All
+pixel constants below (title crop, panel rows, margins, gap, tile width) are
+given for 100 dpi and scale with N/100. A run with N != 100 writes
+figure_{4,5}_tuned_<N>dpi.png and *_tuned_1col_<N>dpi.png (with N-dpi metadata)
+and leaves the 100-dpi files alone. The tuning and both checks run as before.
+The paper uses the 600-dpi renders (--dpi 600).
 """
 
 import io
@@ -56,6 +63,11 @@ import src.eval as ev  # noqa: E402
 import src.explanations as ex  # noqa: E402
 from src.helpers import drop_zero_labels, fix_labels, latest_run_dir  # noqa: E402
 
+DPI = 100  # parsed before RUN_DIR, which takes the remaining argument
+if "--dpi" in sys.argv:
+    _i = sys.argv.index("--dpi")
+    DPI = int(sys.argv[_i + 1])
+    del sys.argv[_i : _i + 2]
 RUN_DIR = Path(sys.argv[1]) if len(sys.argv) > 1 else latest_run_dir()
 INTERIM_DIR = RUN_DIR / "data" / "interim"
 OUT_DIR = RUN_DIR / "figures"
@@ -120,6 +132,14 @@ PLOT_KWARGS = dict(
     suptitle_gap=0.02,
 )
 INLINE_DPI = 100  # Jupyter inline backend: figure.dpi, bbox_inches="tight"
+SCALE = DPI / INLINE_DPI
+SUFFIX = "" if DPI == INLINE_DPI else f"_{DPI}dpi"
+
+
+def px(v):
+    """A pixel constant given at 100 dpi, scaled to DPI."""
+    return round(v * SCALE)
+
 
 # 2x2 composite layout.
 SINGLE_COL_HEIGHT = 1769  # height of the single-column render
@@ -244,7 +264,7 @@ def top10_table(explanations, order):
 
 def render_single_column(fig):
     buf = io.BytesIO()
-    fig.savefig(buf, format="png", dpi=INLINE_DPI, bbox_inches="tight", facecolor=fig.get_facecolor())
+    fig.savefig(buf, format="png", dpi=DPI, bbox_inches="tight", facecolor=fig.get_facecolor())
     plt.close(fig)
     buf.seek(0)
     return Image.open(buf).convert("RGB")
@@ -252,26 +272,26 @@ def render_single_column(fig):
 
 def compose_2x2(im, tile_width):
     """2x2 grid of the four stacked panels (title cropped)."""
-    if im.height != SINGLE_COL_HEIGHT:
-        raise ValueError(f"single-column render is {im.size}, expected height {SINGLE_COL_HEIGHT}")
+    # At 100 dpi the height must match exactly; at other dpi, within rounding.
+    if abs(im.height - px(SINGLE_COL_HEIGHT)) > (0 if DPI == INLINE_DPI else SCALE):
+        raise ValueError(f"single-column render is {im.size}, expected height {px(SINGLE_COL_HEIGHT)}")
+    title, margin, gap = px(TITLE_CROP), px(PANEL_MARGIN), px(GRID_GAP)
+    panels = [(px(s), px(e)) for s, e in PANEL_ROWS]
     a = np.asarray(im)
     # The cut lines must fall on blank rows, so no panel content is clipped.
-    for s, e in PANEL_ROWS:
-        for row in (s - PANEL_MARGIN, e + PANEL_MARGIN - 1):
+    for s, e in panels:
+        for row in (s - margin, e + margin - 1):
             if not (a[row] == 255).all():
                 raise ValueError(f"cut line at row {row} is not blank")
-    im = im.crop((0, TITLE_CROP, im.width, im.height))
-    tiles = [
-        im.crop((0, s - TITLE_CROP - PANEL_MARGIN, im.width, e - TITLE_CROP + PANEL_MARGIN))
-        for s, e in PANEL_ROWS
-    ]
-    w = max(tile_width, im.width)
+    im = im.crop((0, title, im.width, im.height))
+    tiles = [im.crop((0, s - title - margin, im.width, e - title + margin)) for s, e in panels]
+    w = max(px(tile_width), im.width)
     h = max(t.height for t in tiles)
-    out = Image.new("RGB", (2 * w + GRID_GAP, 2 * h + GRID_GAP), "white")
+    out = Image.new("RGB", (2 * w + gap, 2 * h + gap), "white")
     for i, t in enumerate(tiles):
         # Right-align narrower renders: the plots keep the same x position, the
         # extra white space goes to the left of the (shorter) feature labels.
-        out.paste(t, ((i % 2) * (w + GRID_GAP) + (w - t.width), (i // 2) * (h + GRID_GAP)))
+        out.paste(t, ((i % 2) * (w + gap) + (w - t.width), (i // 2) * (h + gap)))
     return out
 
 
@@ -307,10 +327,11 @@ def main():
             OUT_DIR / f"top10_features_tuned_study_0{study}.csv", index=False
         )
         single = render_single_column(fig)
-        single.save(OUT_DIR / f"{name}_tuned_1col.png")
+        meta = {} if DPI == INLINE_DPI else {"dpi": (DPI, DPI)}
+        single.save(OUT_DIR / f"{name}_tuned_1col{SUFFIX}.png", **meta)
         grid = compose_2x2(single, TARGET_TILE_WIDTH[study])
-        grid.save(OUT_DIR / f"{name}_tuned.png")
-        print(f"  {name}_tuned.png {grid.size} (single column {single.size})")
+        grid.save(OUT_DIR / f"{name}_tuned{SUFFIX}.png", **meta)
+        print(f"  {name}_tuned{SUFFIX}.png {grid.size} (single column {single.size})")
 
     print(f"Done in {time.perf_counter() - start:.0f} s; outputs in {OUT_DIR}")
 
