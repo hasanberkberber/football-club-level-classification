@@ -35,7 +35,7 @@ uv sync
 Run everything from the repository root, in this order:
 
 1. **`Prepare_data.ipynb`**: loads and cleans the data, assigns the labels, makes the club-season train/test split and writes a new run folder `outputs/<date>/<hash>/` (config snapshot, `data/data.parquet`, split table and per-position splits in `data/interim/`).
-2. **`Study_01.ipynb`**, then **`Study_02.ipynb`**: cross-validation of six models, randomized-search tuning (100 iterations, grouped CV), test-set confusion matrices of the tuned random forest, default vs. tuned comparison and SHAP. The notebooks use the most recent run folder and write their results into it (`results/study_0N/`, SHAP rankings).
+2. **`Study_01.ipynb`**, then **`Study_02.ipynb`**: randomized-search tuning of six models on the training data (100 iterations, grouped CV), test-set confusion matrices of the tuned random forest, default vs. tuned comparison on the training data (grouped CV) and SHAP. The notebooks use the most recent run folder and write their results into it (`results/study_0N/`, SHAP rankings).
 3. The scripts, which also default to the most recent run folder (pass a run folder path as an argument to use another one):
 
    ```bash
@@ -56,7 +56,6 @@ All random seeds are fixed (`random_state=42`). The whole pipeline takes about 1
 
 | Path | Contents |
 |---|---|
-| `results/study_0N/cv_full_data_<position>.csv` | 5-fold grouped CV of the six default models on the full position data (mean ± SD) |
 | `results/study_0N/cv_train_default_vs_tuned_<position>.csv` | Grouped CV on the training data, default vs. tuned models |
 | `results/study_0N/hyperparameters_tuned_rf.csv` | Tuned random forest hyperparameters per position |
 | `results/confusion_matrices.csv` | Test confusion matrices of the tuned random forest (TN, FP, FN, TP) with recall, specificity, balanced accuracy and precision |
